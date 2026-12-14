@@ -462,7 +462,7 @@ CREATE UNIQUE INDEX users_email_lower_uniq ON users (LOWER(email));
 Now two rows differing only in case are rejected by PostgreSQL, from any
 client. Queries must match the indexed expression to use it —
 `WHERE LOWER(email) = $1` — which is exactly the trap explained in
-[expression and functional indexes](../../databases/indexing/02-expression-and-functional-indexes.md).
+[expression and functional indexes](../../databases/indexing/02-expression-and-functional-indexes-part-1.md).
 
 ### 2. A case-insensitive collation
 
@@ -560,7 +560,7 @@ form can never drift, and gives you a plain column to index and query.
   real answer.
 - [File uploads](../12-files-and-integrations/01-file-uploads-part-2.md) — the rest
   of the upload story: content types, size limits, storage.
-- [Expression and functional indexes](../../databases/indexing/02-expression-and-functional-indexes.md)
+- [Expression and functional indexes](../../databases/indexing/02-expression-and-functional-indexes-part-1.md)
   — how `LOWER(email)` indexes work and when the planner can use them.
 - [Constraints and data integrity](../../databases/data-modeling/02-constraints-and-data-integrity-part-1.md)
   — the database-side guarantees that outlive your application code.
