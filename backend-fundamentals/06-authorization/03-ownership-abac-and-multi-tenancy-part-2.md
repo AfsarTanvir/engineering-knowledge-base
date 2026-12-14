@@ -123,7 +123,7 @@ vary only the connection, or you will maintain two products.
 > **💡 Tip:** the column-level foundations — naming, indexing `company_id`
 > first, and the composite foreign keys that make cross-tenant references
 > impossible — are in
-> [`../../databases/data-modeling/06-schema-design-patterns-part-1.md`](../../databases/data-modeling/06-schema-design-patterns-part-1.md#multi-tenancy-columns).
+> [`../../databases/data-modeling/06-schema-design-patterns-part-3.md`](../../databases/data-modeling/06-schema-design-patterns-part-3.md#multi-tenancy-columns).
 > That file is the strongest single technique in this repository for tenant
 > safety, and section 9 below explains why.
 
@@ -469,7 +469,7 @@ foreign key lets a bug attach tenant A's task to tenant B's project: the
 reference is valid, so the database accepts it. Put the tenant in the key and
 the database rejects the cross-tenant reference outright — enforcement no code
 path can bypass. It is worked through in
-[`../../databases/data-modeling/06-schema-design-patterns-part-1.md`](../../databases/data-modeling/06-schema-design-patterns-part-1.md#multi-tenancy-columns),
+[`../../databases/data-modeling/06-schema-design-patterns-part-3.md`](../../databases/data-modeling/06-schema-design-patterns-part-3.md#multi-tenancy-columns),
 which also explains why `company_id` must lead every composite index.
 
 ---
@@ -524,9 +524,9 @@ which also explains why `company_id` must lead every composite index.
 - [`../09-application-architecture/03-repository-layer-part-1.md`](../09-application-architecture/03-repository-layer-part-1.md)
   — the layer that makes the tenant scope mandatory, continued in
   [part 2](../09-application-architecture/03-repository-layer-part-2.md).
-- [`../../databases/data-modeling/06-schema-design-patterns-part-1.md`](../../databases/data-modeling/06-schema-design-patterns-part-1.md#multi-tenancy-columns)
+- [`../../databases/data-modeling/06-schema-design-patterns-part-3.md`](../../databases/data-modeling/06-schema-design-patterns-part-3.md#multi-tenancy-columns)
   — tenant columns, composite foreign keys, and tenant-first composite indexes.
-- [`../../databases/indexing/01-how-indexes-work-part-1.md`](../../databases/indexing/01-how-indexes-work-part-1.md)
+- [`../../databases/indexing/01-how-indexes-work-part-3.md`](../../databases/indexing/01-how-indexes-work-part-3.md#linked-leaves-ranges-and-sorting)
   — why `company_id` must lead the index every scoped query uses; and
   [`../05-authentication/06-api-keys-and-machine-auth-part-1.md`](../05-authentication/06-api-keys-and-machine-auth-part-1.md)
   — machine callers, scoped to a tenant by their key row.
