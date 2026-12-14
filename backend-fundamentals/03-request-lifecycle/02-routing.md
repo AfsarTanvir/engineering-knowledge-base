@@ -419,7 +419,7 @@ Put the numbers next to each other:
 Route matching is roughly a thousand times cheaper than the cheapest database
 query. **Never optimise routing for speed.** Optimise it for readability and
 correct specificity. A slow endpoint is slow because of
-[the query](../../databases/query-optimization/slow-query-fixes.md) or an
+[the query](../../databases/query-optimization/slow-query-fixes-part-1.md) or an
 [N+1 problem](../../databases/query-optimization/n-plus-one-queries.md).
 
 ### Routes as attachment points
