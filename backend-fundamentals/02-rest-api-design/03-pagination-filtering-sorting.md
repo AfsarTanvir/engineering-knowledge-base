@@ -508,7 +508,7 @@ more than fetching the page itself.
   query parameters attach to.
 - [Error Response Design](05-error-response-design.md) — how to return
   `invalid_sort_field` and `invalid_cursor` consistently.
-- [slow-query-fixes](../../databases/query-optimization/slow-query-fixes.md) —
+- [slow-query-fixes](../../databases/query-optimization/slow-query-fixes-part-3.md) —
   what to do when a filter turns out to have no usable index.
 - [cqrs](../../system-design/scale-patterns/cqrs.md) — the real answer when
   clients want arbitrary queries.
