@@ -223,7 +223,7 @@ Client ──▶ nginx ──▶ Node app ──▶ PostgreSQL / Stripe
 Telling them apart turns a vague alert into a direction to look. Constant `502`
 means your process is dying — check for crashes and out-of-memory kills.
 Constant `504` means something is slow — check
-[slow-query-fixes](../../databases/query-optimization/slow-query-fixes.md) and
+[slow-query-fixes](../../databases/query-optimization/slow-query-fixes-part-1.md) and
 your outbound API calls.
 
 ---
