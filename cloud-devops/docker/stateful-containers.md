@@ -9,7 +9,7 @@ volume into all three does not fix it either: the second server refuses to start
 Containers sync state through a **network protocol** the database speaks, for
 MySQL replication, never through a disk. This note uses MySQL because the
 question did; the PostgreSQL equivalent is
-[04-read-replicas-and-replication-lag.md](../../databases/operations/04-read-replicas-and-replication-lag.md).
+[04-read-replicas-and-replication-lag-part-1.md](../../databases/operations/04-read-replicas-and-replication-lag-part-1.md).
 All output is real, from `mysql:8` (MySQL 8.4.9 LTS) on Docker 29, trimmed with `…`.
 
 > **📌 In one line:** one container, one datadir, one database process; to make
@@ -219,7 +219,7 @@ sequenceDiagram
 ```
 
 This section only builds the minimal setup; how the binlog, relay log and replica
-threads work is [01-mysql-binlog-replication-part-1.md](../../databases/replication/01-mysql-binlog-replication-part-1.md).
+threads work is [01-mysql-binlog-replication-part-2.md](../../databases/replication/01-mysql-binlog-replication-part-2.md).
 
 > **💡 Tip:** MySQL 8.4 says **source/replica**. Old posts say master/slave
 > (`SHOW SLAVE STATUS`, `CHANGE MASTER TO`), and a few names keep it: the
@@ -378,7 +378,7 @@ all accept writes is a different, harder system,
 > promotes the replica if the source dies, TLS is unverified
 > (`Source_SSL_Verify_Server_Cert: No`), passwords sit in YAML, both share one
 > host's disk, and there are no backups. Use it to reproduce lag on your laptop
-> ([02-replication-lag-in-mysql.md](../../databases/replication/02-replication-lag-in-mysql.md)).
+> ([02-replication-lag-in-mysql-part-1.md](../../databases/replication/02-replication-lag-in-mysql-part-1.md)).
 
 ---
 
@@ -390,7 +390,7 @@ all accept writes is a different, harder system,
 
 | Stateful service | Wrong way to run more than one | Right way |
 |---|---|---|
-| PostgreSQL | Several postmasters on one data directory, or `--scale` | One primary plus streaming-replication standbys, each with its own data directory ([04-read-replicas-and-replication-lag.md](../../databases/operations/04-read-replicas-and-replication-lag.md)); or a managed service |
+| PostgreSQL | Several postmasters on one data directory, or `--scale` | One primary plus streaming-replication standbys, each with its own data directory ([04-read-replicas-and-replication-lag-part-1.md](../../databases/operations/04-read-replicas-and-replication-lag-part-1.md)); or a managed service |
 | MySQL | One volume shared by several `mysqld` | Source and replicas with GTID binlog replication (this file); Group Replication for automatic failover; or a managed service |
 | Redis | Two `redis-server` on one `/data`, overwriting each other's RDB/AOF files | Replication with Sentinel for failover, or Redis Cluster to shard; separate instances when the jobs differ, such as cache vs queue |
 | Search engine (Elasticsearch/OpenSearch style) | Several nodes on one data path | A cluster: each node has its own data path, and the engine copies shards between nodes over its own transport protocol |
@@ -484,13 +484,13 @@ each copy its own disk and a name to be reached by.
 - [volumes.md](volumes.md) — named, anonymous and bind mounts; the one-writer rule.
 - [03-compose-for-local-development-part-1.md](../../linux-and-deployment/02-docker-in-practice/03-compose-for-local-development-part-1.md)
   — healthchecks, `depends_on`, and `down -v`.
-- [../../databases/replication/01-mysql-binlog-replication-part-1.md](../../databases/replication/01-mysql-binlog-replication-part-1.md)
+- [../../databases/replication/01-mysql-binlog-replication-part-2.md](../../databases/replication/01-mysql-binlog-replication-part-2.md)
   — how the binlog, relay log and replica threads moved the row you saw here.
-- [../../databases/replication/02-replication-lag-in-mysql.md](../../databases/replication/02-replication-lag-in-mysql.md)
+- [../../databases/replication/02-replication-lag-in-mysql-part-2.md](../../databases/replication/02-replication-lag-in-mysql-part-2.md#why-seconds_behind_source-misleads)
   — what `Seconds_Behind_Source` measures, and what it hides.
 - [../../databases/replication/03-group-replication-part-1.md](../../databases/replication/03-group-replication-part-1.md)
   — several MySQL servers that agree on writes, with automatic failover.
-- [../../databases/operations/04-read-replicas-and-replication-lag.md](../../databases/operations/04-read-replicas-and-replication-lag.md)
+- [../../databases/operations/04-read-replicas-and-replication-lag-part-1.md](../../databases/operations/04-read-replicas-and-replication-lag-part-1.md)
   — the PostgreSQL version: streaming replication and read-after-write.
 - [02-object-storage-and-serving-files.md](../../backend-fundamentals/12-files-and-integrations/02-object-storage-and-serving-files.md)
   — the network answer for files.
