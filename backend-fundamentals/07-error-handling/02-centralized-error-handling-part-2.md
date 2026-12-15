@@ -274,7 +274,7 @@ Three more rules for transactions:
   statement fails the transaction is in an aborted state; every later
   statement returns `current transaction is aborted`. Catching does not undo
   that. If you genuinely need partial recovery, use a `SAVEPOINT` — see
-  [Savepoints and Partial Rollback](../../databases/transactions-and-concurrency/01-transactions-and-acid-part-2.md).
+  [Savepoints and Partial Rollback](../../databases/transactions-and-concurrency/01-transactions-and-acid-part-3.md).
 - **Never do external I/O inside a transaction.** Charging a card inside a
   transaction that later rolls back leaves the customer charged for an invoice
   that does not exist, and holds a database connection open for the length of
@@ -282,7 +282,7 @@ Three more rules for transactions:
 - **A deadlock is a retry, not a `500`.** Postgres error `40P01` and
   serialization failures mean "try the whole transaction again" — the retry
   loop belongs around `withTransaction`, not inside it. See
-  [05-deadlocks-part-2.md](../../databases/transactions-and-concurrency/05-deadlocks-part-2.md).
+  [05-deadlocks-part-3.md](../../databases/transactions-and-concurrency/05-deadlocks-part-3.md).
 
 > **📌 Remember:** inside a transaction, a `catch` that does not rethrow is a
 > `COMMIT` you did not intend to write.
@@ -483,9 +483,9 @@ Simulating failures is the hard part; three practical techniques:
   errors, and the `retryable` flag the job and webhook logic depends on.
 - [03-client-facing-error-responses-part-1.md](03-client-facing-error-responses-part-1.md)
   — what the response produced by all of this is allowed to say.
-- [Transactions and ACID — Part 2](../../databases/transactions-and-concurrency/01-transactions-and-acid-part-2.md)
+- [Transactions and ACID — Part 3](../../databases/transactions-and-concurrency/01-transactions-and-acid-part-3.md)
   — savepoints, transaction scope, and why external side effects must stay
-  outside; [05-deadlocks-part-2.md](../../databases/transactions-and-concurrency/05-deadlocks-part-2.md)
+  outside; [05-deadlocks-part-3.md](../../databases/transactions-and-concurrency/05-deadlocks-part-3.md)
   for retrying a rolled-back transaction correctly.
 - [async-await-promise/advanced.md](../../typescript-fundamentals/async-await-promise/advanced.md)
   — `AbortController`, `Promise.race`, and cancellation mechanics.
