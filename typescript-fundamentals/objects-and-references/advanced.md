@@ -8,7 +8,7 @@ The basics cover value vs reference semantics, shallow vs deep copying, and the 
 2. [`Object.freeze` vs True Deep Immutability](#objectfreeze-vs-true-deep-immutability)
 3. [WeakMap and WeakRef — Avoiding Memory Leaks](#weakmap-and-weakref--avoiding-memory-leaks)
 4. [Proxy Objects](#proxy-objects)
-5. [Getters/Setters and Reference Semantics](#gettersetters-and-reference-semantics)
+5. [Getters/Setters and Reference Semantics](#getterssetters-and-reference-semantics)
 6. [Why It Matters](#why-it-matters)
 7. [Common Mistakes](#common-mistakes)
 8. [Questions to Test Yourself](#questions-to-test-yourself)
