@@ -436,7 +436,7 @@ Two naming habits that prevent accidents: put the freshness in the method name
 A `{ fresh: true }` flag gets forgotten exactly where it matters.
 
 Lag, monitoring and the failure modes:
-[04-read-replicas-and-replication-lag.md](../../databases/operations/04-read-replicas-and-replication-lag.md).
+[04-read-replicas-and-replication-lag-part-1.md](../../databases/operations/04-read-replicas-and-replication-lag-part-1.md).
 
 ---
 
@@ -495,5 +495,5 @@ Lag, monitoring and the failure modes:
   binding values and allow-listing identifiers.
 - [caching-strategies.md](../../system-design/foundational/caching-strategies.md)
   — TTLs, stampedes and invalidation strategies.
-- [04-read-replicas-and-replication-lag.md](../../databases/operations/04-read-replicas-and-replication-lag.md)
+- [04-read-replicas-and-replication-lag-part-1.md](../../databases/operations/04-read-replicas-and-replication-lag-part-1.md)
   — how far behind a replica really is.
