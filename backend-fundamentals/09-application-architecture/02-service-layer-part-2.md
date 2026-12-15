@@ -163,7 +163,7 @@ Three things go wrong, and only the first is obvious:
 2. **The transaction is held open across a network call.** SMTP takes 400ms,
    so your row locks are held for 400ms. Under load the connection pool empties
    and the whole API stalls —
-   [01-connection-pooling-part-1.md](../../databases/operations/01-connection-pooling-part-1.md).
+   [01-connection-pooling-part-3.md](../../databases/operations/01-connection-pooling-part-3.md#recognising-an-exhausted-pool).
 3. **A slow mail server fails your write.** The operation now depends on a
    system unrelated to it.
 
