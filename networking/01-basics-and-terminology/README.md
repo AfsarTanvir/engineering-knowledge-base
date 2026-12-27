@@ -1,154 +1,60 @@
-# Basics & Terminology
+# Part 1 — Basics and Terminology
 
-The vocabulary networking is built on. Every later topic (TCP/IP, OSI,
-protocols) just puts more precise rules around these same actors and
-these same pieces of data.
+The vocabulary networking is built on. Every later part — layers, IP, TCP,
+DNS, load balancers, VPCs — puts more precise rules around the same actors
+(hosts, clients, servers), the same pieces of data (frames, packets, segments)
+and the same two measures of speed (bandwidth and latency).
 
-## Table of Contents
+If a word in a later file feels vague, the definition is probably here.
 
-1. [What "a Network" Actually Is](#what-a-network-actually-is)
-2. [Host](#host)
-3. [Client](#client)
-4. [Server](#server)
-5. [Client-Server Model](#client-server-model)
-6. [Packet](#packet)
-7. [Frame](#frame)
-8. [Packet vs Frame](#packet-vs-frame)
-9. [Quick Reference](#quick-reference)
+> **📌 The whole part in one line:** hosts exchange data cut into small,
+> addressed, wrapped pieces; how fast that feels depends far more on round
+> trips and distance than on bandwidth.
 
----
+## Files
 
-## What "a Network" Actually Is
+1. [What a Network Is](01-what-a-network-is.md) — LAN vs WAN, the internet as
+   a network of networks, ISPs, transit and peering, circuit vs packet
+   switching, topologies, and who writes the protocols.
+2. [Hosts, Clients and Servers](02-hosts-clients-and-servers.md) — roles vs
+   machines, client-server vs peer-to-peer, the four addresses (MAC, IP, port,
+   hostname), and reading them with `ip -brief address`.
+3. [Packets, Frames and Encapsulation](03-packets-frames-and-encapsulation.md)
+   — headers and payload, packet vs frame vs segment, what changes at every
+   hop, and MTU vs MSS.
+4. [Bandwidth, Latency and Throughput](04-bandwidth-latency-and-throughput.md)
+   — bits vs bytes, the four parts of latency, RTT, jitter and loss, why round
+   trips dominate, and the bandwidth-delay product.
 
-A network is just two or more devices connected so they can exchange
-data. Your laptop talking to a Wi-Fi router, that router talking to your
-ISP, your ISP talking to the rest of the internet — each hop is a
-network, and the internet is the network of networks.
+## Read in this order
 
-Data doesn't teleport between devices as one clean blob. It gets broken
-into pieces, each piece gets wrapped with addressing information so it
-knows where it came from and where it's going, and those pieces travel
-independently, possibly over different paths, and get reassembled at the
-other end. That's the core idea behind **packets** and **frames** below.
+1 → 4. File 2's "four addresses" table and file 3's "what changes at every
+hop" diagram are the two ideas the rest of the track leans on hardest — make
+sure you can redraw both from memory. File 4 is the one you will use most in
+performance work.
 
-## Host
+## What you should be able to do after this part
 
-A **host** is any device on a network that can send or receive data —
-a laptop, phone, server, printer, smart TV. "Host" is the general term;
-whether that host is acting as a client or a server in a given
-conversation depends on context, not on the device itself.
+- Explain why the internet has no single owner and what transit and peering
+  mean.
+- Say which side is the client and which the server in any connection your
+  backend makes.
+- Name the four addresses in a request, what each identifies, and which one
+  changes at every hop.
+- Draw a frame containing a packet containing a TCP segment, and say which
+  device reads which header.
+- Explain why a 2 MB response becomes about 1,400 packets.
+- Estimate how long a fresh HTTPS request takes from its RTT, and say why
+  bandwidth upgrades do not fix it.
 
-- Every host needs a unique address on the network (an **IP address**) to
-  be reachable.
-- A single physical device can be a client in one conversation and a
-  server in another, at the same time (e.g., your laptop serves a local
-  dev site to your phone while also being a client of google.com).
+## Where this connects
 
-## Client
+- **Same ideas from the HTTP side:**
+  [How the Web Works](../../backend-fundamentals/01-http-foundations/01-how-the-web-works-part-1.md).
+- **Commands on a real server:**
+  [Networking, Ports and Firewalls — Part 1](../../linux-and-deployment/01-linux-essentials/04-networking-ports-and-firewalls-part-1.md).
 
-A **client** is the host that **initiates** a request. Your browser
-asking for a webpage, your phone's Instagram app asking for your feed —
-both are clients in that exchange.
+## Next
 
-- Clients don't have an inherent identity — they exist only relative to
-  a server they're talking to.
-- Examples: web browsers, mobile apps, `curl`, Postman, your terminal
-  running `ping`.
-
-## Server
-
-A **server** is the host that **listens** for requests and **responds**
-to them. It's usually always-on, waiting on a specific port for
-incoming connections.
-
-- A server is defined by the service it runs, not by being a special
-  kind of hardware — a `$5/month` VPS running nginx is a "web server."
-- One machine can run multiple servers (web server on port 80, database
-  server on port 5432) — see [ports](../03-tcp-ip/) later.
-
-## Client-Server Model
-
-```
- CLIENT                                   SERVER
-┌─────────┐   1. Request (GET /page)    ┌─────────┐
-│ Browser │ ───────────────────────────▶│  nginx  │
-│         │                             │         │
-│         │◀─────────────────────────── │         │
-└─────────┘   2. Response (HTML page)   └─────────┘
-```
-
-This request/response pattern is the foundation of the web (HTTP), and
-of most application protocols covered later in
-[Application Protocols](../06-application-protocols/). The alternative
-model — peer-to-peer, where every host can be both client and server to
-every other host — shows up in things like BitTorrent, but is far less
-common for everyday internet use.
-
-## Packet
-
-A **packet** is a chunk of data prepared for transmission across a
-network, at the **network layer** (Layer 3 — IP). Before your data
-travels, it gets split into packets, and each packet is wrapped
-("encapsulated") with a header containing:
-
-- **Source IP address** — where it came from
-- **Destination IP address** — where it's going
-- Sequence info (so packets can be reassembled in the right order)
-
-```
-┌──────────────────┬─────────────────────────────┐
-│   IP Header      │         Payload (data)      │
-│ (src IP, dst IP) │                             │
-└──────────────────┴─────────────────────────────┘
-```
-
-Packets can take different physical routes to the same destination and
-still get reassembled correctly — this is what makes routing (across
-routers, across the internet) possible at all.
-
-## Frame
-
-A **frame** is the unit of data at the **data link layer** (Layer 2 —
-Ethernet/Wi-Fi), one layer below packets. A frame wraps a packet with:
-
-- **Source MAC address** — the physical hardware address of the sending
-  network interface
-- **Destination MAC address** — the physical hardware address of the
-  next hop (not necessarily the final destination — often the next
-  router along the way)
-- A trailer for error checking (CRC/FCS)
-
-```
-┌───────────────────┬──────────────────────────────────┬────────┐
-│   Frame Header    │           Packet (IP)            │ Trailer│
-│ (src MAC, dst MAC)│  (src IP, dst IP + payload)      │ (CRC)  │
-└───────────────────┴──────────────────────────────────┴────────┘
-```
-
-A frame only ever travels across **one physical link** (e.g., your
-laptop to your Wi-Fi router). When that packet needs to cross to the
-next link (router to router), it gets re-wrapped in a **new frame** with
-new MAC addresses — but the packet inside, and its IP addresses, stay
-the same all the way to the destination. This is the core mechanic
-behind routing and will come back in detail in
-[OSI Model](../04-osi-model/).
-
-## Packet vs Frame
-
-| | Packet | Frame |
-|---|---|---|
-| OSI Layer | Layer 3 (Network) | Layer 2 (Data Link) |
-| Addressing | IP addresses (logical) | MAC addresses (physical) |
-| Scope | End-to-end (source host → destination host) | One hop (one physical link) |
-| Changes en route? | IP addresses stay the same | MAC addresses change at every hop |
-| Analogy | The letter and envelope with the final address | The delivery truck's routing label for the next depot |
-
-## Quick Reference
-
-| Term | One-line definition |
-|---|---|
-| Host | Any addressable device on a network |
-| Client | The host that initiates a request |
-| Server | The host that listens and responds |
-| Packet | Layer 3 unit of data, addressed by IP, travels end-to-end |
-| Frame | Layer 2 unit of data, addressed by MAC, travels one hop |
+Part 2 — [Network Models](../02-network-models/) turns the wrapping you saw
+in file 3 into the full layered model: OSI and TCP/IP.
