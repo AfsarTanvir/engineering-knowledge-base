@@ -191,7 +191,7 @@ an editor and delete the line.
 > their own lists and can write the secret back when they close. And none of
 > this un-leaks a key that a screen share or a log already saw — if it was a
 > live key, **rotate** it. Next time, start the command with a space
-> ([Part 2](03-variables-and-environment-part-2.md)).
+> ([Variables, part 2](03-variables-and-environment-part-2.md)).
 
 ---
 
