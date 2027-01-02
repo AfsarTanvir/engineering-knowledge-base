@@ -244,5 +244,5 @@ Known constraints: <data sizes, traffic, SLAs, worker concurrency,
   — where `{{conventions}}` comes from.
 - [Commits, PRs and Code Review](../../agentic-coding/04-everyday-workflows/06-commits-prs-and-code-review.md#a-fresh-session-as-reviewer)
   — a fresh session as reviewer in the PR flow.
-- [Multi-Tenancy — Part 2](../../backend-fundamentals/06-authorization/03-ownership-abac-and-multi-tenancy-part-2.md#where-the-tenant-comes-from)
+- [Multi-Tenancy — Part 3](../../backend-fundamentals/06-authorization/03-ownership-abac-and-multi-tenancy-part-3.md#where-the-tenant-comes-from)
   — where the tenant id should come from, in depth.
